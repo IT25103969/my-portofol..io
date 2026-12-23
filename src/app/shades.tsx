@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 
 /** "Shades on" is the site's dark theme. The colours live in styles/site.css. */
@@ -8,7 +8,9 @@ const Ctx = createContext<Shades>({ on: false, toggle: () => {} });
 export const useShades = () => useContext(Ctx);
 
 export function ShadesProvider({ children }: { children: ReactNode }) {
-  const [on, setOn] = useState(() => document.documentElement.dataset.shades === 'on');
+  // Starts off to match the prerendered page. The script in index.html has already set the colours.
+  const [on, setOn] = useState(false);
+  useEffect(() => setOn(document.documentElement.dataset.shades === 'on'), []);
 
   const toggle = useCallback((e: React.MouseEvent) => {
     const apply = () => {
