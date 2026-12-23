@@ -8,7 +8,7 @@
     "dev": "vite --host 0.0.0.0 --config vite.figma.config.ts",
     "preview": "vite preview --config vite.figma.config.ts",
     "format": "oxfmt",
-    "build:standalone": "vite build"
+    "build:standalone": "vite build && vite build --ssr src/entry-server.tsx --outDir .cache/ssr && node scripts/prerender.mjs"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",
