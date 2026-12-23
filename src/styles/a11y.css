@@ -7,14 +7,14 @@ html {
 /* Keep anchored sections clear of the fixed nav */
 section[id],
 footer[id] {
-  scroll-margin-top: 72px;
+  scroll-margin-top: 0;
 }
 
 /* Visible keyboard focus, adapted to light and dark surfaces */
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid #f59e0b;
+  outline: 3px solid currentColor;
   outline-offset: 3px;
-  border-radius: 2px;
+  
 }
 
 .skip-link {

@@ -1,0 +1,74 @@
+/* Drawn project scenes. Same ink line as the portrait. */
+.scene svg.art { width: 100%; height: auto; display: block; overflow: visible; }
+.art { stroke: var(--line); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+.art text { stroke: none; fill: var(--line); font-family: var(--display); font-weight: 700; }
+.art [role='button'] { cursor: pointer; }
+.scene .cap { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-weight: 600; min-height: 48px; }
+.scene .cap:first-child { margin: 0 0 24px; }
+.scene .cap .btn { margin: 0; }
+
+.slot rect.pad { transition: fill .2s; }
+.slot .car { transition: transform .45s cubic-bezier(.3,1.2,.4,1), opacity .2s; }
+.slot[aria-pressed='false'] .car { opacity: 0; }
+.slot.top[aria-pressed='false'] .car { transform: translateY(90px); }
+.slot.bottom[aria-pressed='false'] .car { transform: translateY(-90px); }
+.slot:hover .pad { fill: #fff; }
+
+.leaf-art { touch-action: pan-y; cursor: crosshair; }
+
+.papers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 18px 6px 0; margin-bottom: -28px; }
+.sheet-btn { cursor: pointer; background: #fff; color: var(--line); border: 4px solid var(--line); border-bottom: 0; padding: 14px 14px 48px; text-align: left; line-height: 1.25; font-size: 16px; font-weight: 500; transition: transform .3s cubic-bezier(.3,1.5,.5,1); min-height: 170px; display: flex; flex-direction: column; }
+.sheet-btn b { font-family: var(--display); font-size: 34px; line-height: 1; margin-bottom: 8px; }
+.sheet-btn[aria-pressed='true'] { transform: translateY(-18px); background: var(--mark); }
+.answer { position: relative; background: #fff; color: var(--line); border: 4px solid var(--line); border-radius: 22px; padding: 20px 22px; font-size: 20px; line-height: 1.45; }
+.cite { cursor: pointer; font-weight: 700; padding: 0 9px; border-radius: 8px; border: 3px solid var(--line); line-height: 1.2; margin-inline: 3px; }
+.cite[aria-pressed='true'] { background: var(--mark); }
+
+.pos { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 20px; align-items: center; color: var(--line); }
+.pos .said { display: grid; justify-items: center; gap: 14px; }
+.pos .bubble { background: #fff; border: 4px solid var(--line); border-radius: 26px; padding: 16px 20px; font-size: 21px; font-weight: 600; line-height: 1.25; text-align: center; min-height: 92px; display: grid; place-items: center; }
+.pos .said svg { width: 96px; }
+.pos .checks { display: grid; gap: 14px; }
+.pos .check { background: #fff; border: 4px solid var(--line); border-radius: 999px; padding: 10px 18px 10px 12px; display: flex; align-items: center; gap: 12px; font-weight: 600; line-height: 1.15; }
+.pos .check svg { width: 38px; flex: none; }
+.pos .receipt { background: #fff; padding: 22px 20px 38px; border: 4px solid var(--line); border-bottom: 0; min-height: 230px; position: relative; line-height: 1.3; }
+.pos .receipt::after { content: ''; position: absolute; left: -4px; right: -4px; bottom: -14px; height: 18px; background: conic-gradient(from 135deg at 50% 0, #0000 0 0) , linear-gradient(#fff, #fff); clip-path: polygon(0 0,5% 100%,10% 0,15% 100%,20% 0,25% 100%,30% 0,35% 100%,40% 0,45% 100%,50% 0,55% 100%,60% 0,65% 100%,70% 0,75% 100%,80% 0,85% 100%,90% 0,95% 100%,100% 0); }
+.pos .receipt b { font-family: var(--display); font-size: 28px; line-height: 1; display: block; margin-bottom: 12px; }
+.pos .line { animation: print .4s steps(6); }
+.pos .pick { display: grid; gap: 8px; margin-top: 10px; }
+.pos .pick button { border: 3px solid var(--line); border-radius: 12px; padding: 8px 10px; text-align: left; cursor: pointer; font-weight: 600; min-height: 44px; }
+.pos .pick button:hover { background: var(--line); color: #fff; }
+@keyframes print { from { clip-path: inset(0 0 100% 0); } }
+@media (max-width: 860px) { .pos { grid-template-columns: minmax(0,1fr); } }
+
+/* Rests mid-bridge. On request it pulls out and the next one pulls in. */
+.train { transform: translateX(96px); }
+.train.go { animation: depart 1.6s cubic-bezier(.6,0,.9,.6), arrive 2.2s 1.6s cubic-bezier(.1,.5,.3,1); }
+@keyframes depart { to { transform: translateX(720px); } }
+@keyframes arrive { from { transform: translateX(-420px); } }
+
+.lamp .glow { transition: opacity .2s; }
+.lamp[aria-pressed='false'] .glow { opacity: 0; }
+.room { transition: fill .25s; }
+.tg { background: #fff; color: var(--line); border: 4px solid var(--line); border-radius: 20px 20px 20px 4px; padding: 10px 16px; font-weight: 600; }
+
+.crow { transition: transform .3s cubic-bezier(.3,1.7,.5,1); }
+.crow.caw { transform: translateY(-14px); }
+.crow .say { opacity: .35; transition: opacity .2s; }
+.crow.caw .say { opacity: 1; }
+.line { transition: transform .5s cubic-bezier(.3,1.5,.5,1); }
+.line.hit { transform: translateY(-22px); }
+
+/* the paper and pharmacy scenes grow to fill their full-screen card */
+@media (min-width: 1100px) {
+  .sheet-btn { min-height: 250px; font-size: clamp(18px, 1.6vw, 25px); padding: 22px 22px 60px; }
+  .sheet-btn b { font-size: 64px; }
+  .answer { font-size: clamp(22px, 1.9vw, 30px); padding: 30px 32px; }
+  .cite { font-size: 1em; padding-inline: 14px; }
+  .pos { gap: 26px; }
+  .pos .bubble { font-size: clamp(23px, 1.9vw, 30px); padding: 24px 24px; }
+  .pos .said svg { width: 150px; }
+  .pos .check { font-size: clamp(18px, 1.35vw, 22px); padding-block: 18px; }
+  .pos .receipt { min-height: 340px; font-size: clamp(18px, 1.4vw, 22px); }
+  .pos .receipt b { font-size: 42px; }
+}
