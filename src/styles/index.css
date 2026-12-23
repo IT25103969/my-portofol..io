@@ -1,4 +1,6 @@
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+@import './site.css';
+@import './scenes.css';
 @import './a11y.css';

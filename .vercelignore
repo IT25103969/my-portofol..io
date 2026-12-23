@@ -1,0 +1,8 @@
+# Not part of the website
+node_modules
+dist
+video
+original-design
+.claude
+.env*
+.vercel
