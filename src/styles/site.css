@@ -129,7 +129,11 @@ body { background: var(--paper); color: var(--ink); font-size: 18px; line-height
 :root[data-shades='on'] .clouds { fill: #25598c; }
 .seafront .skyline { bottom: var(--sea); height: min(38svh, 420px); }
 .skyline .far { fill: var(--far); } .skyline .near { fill: var(--near); } .skyline .win { fill: var(--win); }
-.seafront .lotus { left: 55vw; width: auto; height: min(53svh, 600px); bottom: var(--sea); }
+.seafront .lotus { left: 55vw; width: auto; height: min(53svh, 600px); bottom: var(--sea); aspect-ratio: 160 / 560; }
+.lotus i { position: absolute; inset: -1.07% -3.125%; background: center / 100% 100% no-repeat; }
+.lotus i:first-child { background-image: url('../assets/lotus-day.webp'); }
+:root[data-shades='on'] .lotus .night { background-image: url('../assets/lotus-night.webp'); }
+:root[data-shades='on'] .lotus .petals { background-image: url('../assets/lotus-petals.webp'); }
 .seafront .shore { bottom: calc(var(--sea) - 12px); height: 20px; background: var(--shore); border-block: 4px solid var(--line); }
 .seafront .sea { bottom: 0; height: calc(var(--sea) - 12px); background: var(--water); fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-opacity: .55; }
 .stars .shooting { opacity: 0; }
@@ -176,7 +180,7 @@ body { background: var(--paper); color: var(--ink); font-size: 18px; line-height
 @keyframes swell { from { transform: translateX(-24px); } to { transform: translateX(24px); } }
 @keyframes bob { from { transform: rotate(-4deg); } to { transform: rotate(4deg) translateY(-6px); } }
 @keyframes blink { 0%, 100% { opacity: 1; } 40% { opacity: 0; } 70% { opacity: 1; } }
-@keyframes petals { 0%, 100% { fill: #e85a9b; } 33% { fill: #a06bf0; } 66% { fill: #ffc83a; } }
+@keyframes petals { 0%, 100% { filter: hue-rotate(0deg) brightness(1); } 33% { filter: hue-rotate(-62deg) brightness(1.1); } 66% { filter: hue-rotate(82deg) brightness(1.35); } }
 @keyframes disc-up { from { transform: translateY(90%); } }
 @media (max-width: 860px) {
   .hero { --sea: 34vw; }

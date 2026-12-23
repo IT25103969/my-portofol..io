@@ -35,14 +35,8 @@ export function Seafront() {
           </g>
         ))}
       </svg>
-      <svg className="lotus art" viewBox="0 0 160 560">
-        <path d="M80 74V6" />
-        <path d="M66 560l5-330h18l5 330z" fill="#e9e4d6" />
-        <path d="M52 560c12-60 14-140 14-140h28s2 80 14 140z" fill="#58bf7f" />
-        <path d="M71 236c-30-10-46-26-48-52h114c-2 26-18 42-48 52z" fill="#58bf7f" />
-        <path className="petals" d="M23 184C10 140 34 110 48 96c2 14 6 22 12 28 2-24 10-40 20-52 10 12 18 28 20 52 6-6 10-14 12-28 14 14 38 44 25 88z" fill="#e85a9b" />
-        <path d="M60 124c-4 22-2 42 4 60M100 124c4 22 2 42-4 60" />
-      </svg>
+      {/* Nelum Kuluna, rendered in Blender (icon-source/tower.py). The night layers only download in shades mode. */}
+      <div className="lotus"><i /><i className="night" /><i className="petals" /></div>
       <svg className="birds" viewBox="0 0 160 70">
         {[[20, 40], [62, 18], [70, 56], [118, 34]].map(([x, y], i) => (
           <g key={x} transform={`translate(${x} ${y})`}>
