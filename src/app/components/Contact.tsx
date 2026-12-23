@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import figure from '../../assets/figure.webp';
 import { isCalm } from '../motion';
 import { Jumpy } from './Jumpy';
@@ -9,6 +9,9 @@ export function Contact() {
   const [status, setStatus] = useState('');
   const plane = useRef<SVGSVGElement>(null);
   const [copied, setCopied] = useState(false);
+  // Filled in by the browser, so a page prerendered last year never shows the wrong one
+  const [year, setYear] = useState<number>();
+  useEffect(() => setYear(new Date().getFullYear()), []);
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -75,7 +78,7 @@ export function Contact() {
         </button>
       </div>
       <div className="foot">
-        <p className="self-center">© {new Date().getFullYear()} Shihaz Shaheem, Colombo, Sri Lanka</p>
+        <p className="self-center">© {year} Shihaz Shaheem, Colombo, Sri Lanka</p>
         <nav aria-label="Elsewhere">
           <a className="link" href="https://github.com/shihaz6" target="_blank" rel="noopener noreferrer">
             GitHub<span className="sr-only"> (opens in a new tab)</span>
