@@ -130,7 +130,7 @@ body { background: var(--paper); color: var(--ink); font-size: 18px; line-height
 .seafront .skyline { bottom: var(--sea); height: min(38svh, 420px); }
 .skyline .far { fill: var(--far); } .skyline .near { fill: var(--near); } .skyline .win { fill: var(--win); }
 .seafront .lotus { left: 55vw; width: auto; height: min(53svh, 600px); bottom: var(--sea); aspect-ratio: 160 / 560; }
-.lotus i { position: absolute; inset: -1.07% -3.125%; background: center / 100% 100% no-repeat; }
+.lotus i, .coast-train i { position: absolute; inset: -1.07% -3.125%; background: center / 100% 100% no-repeat; }
 .lotus i:first-child { background-image: url('../assets/lotus-day.webp'); }
 :root[data-shades='on'] .lotus .night { background-image: url('../assets/lotus-night.webp'); }
 :root[data-shades='on'] .lotus .petals { background-image: url('../assets/lotus-petals.webp'); }
@@ -152,7 +152,10 @@ body { background: var(--paper); color: var(--ink); font-size: 18px; line-height
 .still { position: fixed; z-index: 40; right: 16px; bottom: 16px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--paper); cursor: pointer; }
 .still svg { width: 18px; }
 @media (prefers-reduced-motion: reduce) { .still { display: none; } }
-.coast-train { position: absolute; bottom: calc(var(--sea) + 4px); height: 58px; right: 0; pointer-events: none; }
+.coast-train { position: absolute; bottom: calc(var(--sea) + 4px); height: 58px; aspect-ratio: 500 / 66; right: 0; pointer-events: none; }
+.coast-train i { inset: -4.55% -.8%; }
+.coast-train i:first-child { background-image: url('../assets/3d/coast-day.webp'); }
+:root[data-shades='on'] .coast-train .night { background-image: url('../assets/3d/coast-night.webp'); }
 .kite { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .kite .string { stroke: var(--ink); stroke-width: 3; }
 @media (prefers-reduced-motion: no-preference) {
@@ -296,20 +299,22 @@ body { background: var(--paper); color: var(--ink); font-size: 18px; line-height
 .long-train { position: absolute; z-index: 2; left: 0; bottom: clamp(56px, 10svh, 100px); display: flex; align-items: flex-end; gap: 26px; width: max-content; transform: translateX(var(--x, 42vw)); }
 .long-train li { position: relative; padding-bottom: 30px; }
 .long-train li + li::before { content: ''; position: absolute; left: -30px; bottom: 50px; width: 34px; height: 9px; background: var(--line); }
-.long-train .body { width: min(86vw, 640px); height: min(48svh, 400px); background: var(--paint); border: 6px solid var(--line); border-radius: 26px; padding: 26px 26px 54px; box-shadow: inset 0 -34px 0 #ffffff40; }
+.long-train .body { width: round(down, min(86vw, 640px), 2px); height: round(down, min(48svh, 400px), 2px); position: relative; isolation: isolate; padding: 32px 32px 60px; }
+/* the painted carriage: corners keep their shape, the panels between them repeat to fit */
+.long-train .body::before { content: ''; position: absolute; z-index: -1; inset: -50px -20px -20px; border-style: solid; border-color: transparent; border-width: 150px 140px 130px; border-image: var(--coach) 300 280 260 fill / 150px 140px 130px round; }
 .long-train .pane { height: 100%; background: #fff; color: var(--line); border: 6px solid var(--line); border-radius: 16px; padding: 18px 24px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
 .long-train h3 { font-size: clamp(2rem, 3.6vw, 3.4rem); }
 .long-train .pane p { font-size: 19px; line-height: 1.3; font-weight: 500; }
 .long-train .when { font-family: var(--display); font-weight: 700 !important; font-size: 26px !important; line-height: 1 !important; }
 .long-train .pane .btn { align-self: flex-start; background: var(--line); border-color: var(--line); color: #fff; margin-top: 6px; }
 .long-train .pane .btn:hover { background: #fff; color: var(--line); }
-.long-train .loco > svg { height: min(52svh, 430px); display: block; margin-bottom: -46px; overflow: visible; }
+.long-train .loco > svg { height: round(down, min(52svh, 430px), 10px); display: block; margin-bottom: -46px; overflow: visible; }
 .wheels { position: absolute; left: 8%; right: 8%; bottom: 0; display: flex; justify-content: space-between; }
-.wheels svg { width: 58px; rotate: var(--turn, 0deg); }
+.wheels img { width: 58px; rotate: var(--turn, 0deg); }
 @media (prefers-reduced-motion: reduce) {
   .journey { height: auto; }
   .journey .view { position: relative; overflow-x: auto; }
-  .long-train { transform: translateX(var(--gutter)); }
+  .long-train { transform: translateX(round(var(--gutter), 1px)); }
 }
 
 /* ---------- notes ---------- */

@@ -60,19 +60,7 @@ export function Seafront() {
   );
 }
 
-/** The coastal line. Runs past under the name every so often. */
+/** The coastal line, rendered in Blender (icon-source/coast.py). Runs past under the name every so often. */
 export function CoastTrain() {
-  return (
-    <svg className="coast-train art" viewBox="0 0 500 66" aria-hidden="true">
-      {[0, 1, 2, 3].map((i) => (
-        <g key={i} transform={`translate(${i * 124} 0)`}>
-          <path d="M-8 42h22" strokeWidth="6" />
-          <rect x="6" y="4" width="110" height="48" rx={i === 3 ? 16 : 7} fill="#3f7fd0" strokeWidth="4" />
-          <path d="M8 38h106" stroke="#fff" strokeWidth="5" />
-          {[17, 50, 83].map((x) => <rect key={x} x={x} y="13" width="21" height="15" rx="3" fill="#ffe9a3" strokeWidth="3" />)}
-          <circle cx="32" cy="55" r="7" fill="#5a6070" strokeWidth="4" /><circle cx="90" cy="55" r="7" fill="#5a6070" strokeWidth="4" />
-        </g>
-      ))}
-    </svg>
-  );
+  return <div className="coast-train" aria-hidden="true"><i /><i className="night" /></div>;
 }

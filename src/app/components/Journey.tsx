@@ -1,20 +1,25 @@
 import { useEffect, useRef } from 'react';
 import { Jumpy } from './Jumpy';
+import { Art, useNear } from './scenes/Art';
+import loco from '../../assets/3d/loco.webp';
+import wheel from '../../assets/3d/wheel.webp';
+import blue from '../../assets/3d/coach-blue.webp';
+import red from '../../assets/3d/coach-red.webp';
+import green from '../../assets/3d/coach-green.webp';
+import violet from '../../assets/3d/coach-violet.webp';
 
 // One carriage each, newest first. Projects live in Work.
 // Add internships, hackathons or certifications here as they happen.
 const milestones = [
-  { when: 'Now', title: 'Co-founder and CEO, AlchemyX Global', text: 'Putting retrieval, agents and automation to work in day-to-day business.', paint: '#3f7fd0' },
-  { when: 'Now', title: 'BSc (Hons) Information Technology', text: 'SLIIT, specialising in Artificial Intelligence.', paint: '#e0503a' },
-  { when: '2026', title: 'Certificate of Excellence', text: 'For ParkPulse: architecture, real-time engineering and practical AI.', paint: '#2f8f58' },
+  { when: 'Now', title: 'Co-founder and CEO, AlchemyX Global', text: 'Putting retrieval, agents and automation to work in day-to-day business.', coach: blue },
+  { when: 'Now', title: 'BSc (Hons) Information Technology', text: 'SLIIT, specialising in Artificial Intelligence.', coach: red },
+  { when: '2026', title: 'Certificate of Excellence', text: 'For ParkPulse: architecture, real-time engineering and practical AI.', coach: green },
 ];
 
 function Wheels() {
   return (
     <div className="wheels" aria-hidden="true">
-      {[0, 1, 2, 3].map((i) => (
-        <svg key={i} className="art" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#5a6070" /><path d="M30 8v44M8 30h44" /></svg>
-      ))}
+      {[0, 1, 2, 3].map((i) => <img key={i} src={wheel} alt="" width="60" height="60" loading="lazy" />)}
     </div>
   );
 }
@@ -23,6 +28,8 @@ function Wheels() {
 export function Journey() {
   const section = useRef<HTMLElement>(null);
   const train = useRef<HTMLOListElement>(null);
+  const near = useNear(section);
+  const paint = (coach: string) => (near ? { '--coach': `url("${coach}")` } : {}) as React.CSSProperties;
 
   useEffect(() => {
     const el = section.current!;
@@ -33,7 +40,7 @@ export function Journey() {
       const p = Math.max(0, Math.min(1, -el.getBoundingClientRect().top / span));
       const from = innerWidth * 0.42;
       const to = innerWidth * 0.95 - train.current!.scrollWidth;
-      const x = from + (to - from) * p;
+      const x = Math.round(from + (to - from) * p); // whole pixels keep the carriage artwork seamless
       el.style.setProperty('--x', `${x}px`);
       el.style.setProperty('--turn', `${x / 0.5}deg`);
       el.style.setProperty('--p', String(p));
@@ -83,16 +90,12 @@ export function Journey() {
           <li className="loco" aria-hidden="true">
             <svg className="art" viewBox="0 0 330 300">
               <path className="puff amb" d="M66 40a22 22 0 0 1 40-18 26 26 0 0 1 44 20 18 18 0 0 1-10 34H74a19 19 0 0 1-8-36z" fill="#fff" />
-              <path d="M84 150V96h34v54" fill="#5a6070" /><path d="M74 96h54" strokeWidth="12" />
-              <path d="M196 104h122v150H196z" fill="#ffc83a" /><path d="M184 100h146" strokeWidth="14" />
-              <rect x="220" y="126" width="72" height="58" rx="8" fill="#cfe6f7" />
-              <path d="M52 146h144v108H52q-26-54 0-108z" fill="#ff6b4a" /><circle cx="44" cy="182" r="15" fill="#fff4c9" />
-              <path d="M36 254H8l22-34M96 146v108M150 146v108" />
+              <Art src={loco} near={near} x="-10" y="-5" width="350" height="310" />
             </svg>
             <Wheels />
           </li>
           {milestones.map((m) => (
-            <li key={m.title} style={{ '--paint': m.paint } as React.CSSProperties}>
+            <li key={m.title} style={paint(m.coach)}>
               <div className="body">
                 <div className="pane">
                   <p className="when">{m.when}</p>
@@ -103,7 +106,7 @@ export function Journey() {
               <Wheels />
             </li>
           ))}
-          <li style={{ '--paint': '#5b57b8' } as React.CSSProperties}>
+          <li style={paint(violet)}>
             <div className="body">
               <div className="pane">
                 <h3>This seat is free</h3>
